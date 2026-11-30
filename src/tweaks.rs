@@ -2313,9 +2313,7 @@ fn needs_admin(t: &TweakDef) -> bool {
     t.actions.iter().any(|a| {
         matches!(
             a,
-            Action::Reg { hive: Hive::Lm, .. }
-                | Action::Service { .. }
-                | Action::Custom(_)
+            Action::Reg { hive: Hive::Lm, .. } | Action::Service { .. } | Action::Custom(_)
         )
     })
 }
