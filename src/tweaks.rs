@@ -517,6 +517,7 @@ fn r(hive: Hive, path: &'static str, name: &'static str, on: V, off: V) -> Actio
 fn cr(hive: Hive, path: &'static str, name: &'static str, v: V) -> Check {
     Check::Reg(hive, path, name, v)
 }
+#[allow(clippy::too_many_arguments)]
 fn def(
     id: &'static str,
     name: &'static str,
@@ -2309,11 +2310,13 @@ pub struct TweakInfo {
 }
 
 fn needs_admin(t: &TweakDef) -> bool {
-    t.actions.iter().any(|a| match a {
-        Action::Reg { hive: Hive::Lm, .. } => true,
-        Action::Service { .. } => true,
-        Action::Custom(_) => true,
-        _ => false,
+    t.actions.iter().any(|a| {
+        matches!(
+            a,
+            Action::Reg { hive: Hive::Lm, .. }
+                | Action::Service { .. }
+                | Action::Custom(_)
+        )
     })
 }
 
