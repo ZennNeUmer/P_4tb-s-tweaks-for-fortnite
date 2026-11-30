@@ -42,12 +42,25 @@ pub struct BackupInfo {
 }
 
 #[derive(Clone, Copy)]
-enum FileKind { GameUser, Engine }
+enum FileKind {
+    GameUser,
+    Engine,
+}
 
-struct Edit { file: FileKind, section: &'static str, key: &'static str, value: &'static str }
+struct Edit {
+    file: FileKind,
+    section: &'static str,
+    key: &'static str,
+    value: &'static str,
+}
 
 fn e(file: FileKind, section: &'static str, key: &'static str, value: &'static str) -> Edit {
-    Edit { file, section, key, value }
+    Edit {
+        file,
+        section,
+        key,
+        value,
+    }
 }
 
 const GUS: &str = r"/Script/FortniteGame.FortGameUserSettings";
@@ -68,13 +81,33 @@ fn common_low() -> Vec<Edit> {
         e(FileKind::GameUser, GUS, "bShowGrass", "False"),
         e(FileKind::GameUser, GUS, "bUseNanite", "False"),
         e(FileKind::GameUser, GUS, "bRayTracing", "False"),
-        e(FileKind::GameUser, GUS, "DesiredGlobalIlluminationQuality", "0"),
+        e(
+            FileKind::GameUser,
+            GUS,
+            "DesiredGlobalIlluminationQuality",
+            "0",
+        ),
         e(FileKind::GameUser, GUS, "DesiredReflectionQuality", "0"),
-        e(FileKind::GameUser, GUS, "PreNaniteGlobalIlluminationQuality", "0"),
+        e(
+            FileKind::GameUser,
+            GUS,
+            "PreNaniteGlobalIlluminationQuality",
+            "0",
+        ),
         e(FileKind::GameUser, GUS, "PreNaniteReflectionQuality", "0"),
         // Отключение загрузки high-res текстур (галочка в Epic Launcher)
-        e(FileKind::GameUser, GUS, "AutoDownloadHighResTexturesBehavior", "Disabled_Permanent"),
-        e(FileKind::GameUser, GUS, "CosmeticStreamingEnabled", "CodeSet_Disabled"),
+        e(
+            FileKind::GameUser,
+            GUS,
+            "AutoDownloadHighResTexturesBehavior",
+            "Disabled_Permanent",
+        ),
+        e(
+            FileKind::GameUser,
+            GUS,
+            "CosmeticStreamingEnabled",
+            "CodeSet_Disabled",
+        ),
         e(FileKind::GameUser, SCG, "sg.ViewDistanceQuality", "0"),
         e(FileKind::GameUser, SCG, "sg.AntiAliasingQuality", "0"),
         e(FileKind::GameUser, SCG, "sg.ShadowQuality", "0"),
@@ -101,7 +134,12 @@ fn profile_edits(id: &str) -> Option<Vec<Edit>> {
         "potato" => {
             let mut v = common_low();
             v.extend([
-                e(FileKind::GameUser, GUS, "FortAntiAliasingMethod", "Disabled"),
+                e(
+                    FileKind::GameUser,
+                    GUS,
+                    "FortAntiAliasingMethod",
+                    "Disabled",
+                ),
                 e(FileKind::GameUser, SCG, "sg.ResolutionQuality", "100"),
                 e(FileKind::GameUser, RHI, "PreferredRHI", "dx12"),
                 e(FileKind::GameUser, RHI, "PreferredFeatureLevel", "es31"),
@@ -112,7 +150,12 @@ fn profile_edits(id: &str) -> Option<Vec<Edit>> {
         "potato_extreme" => {
             let mut v = common_low();
             v.extend([
-                e(FileKind::GameUser, GUS, "FortAntiAliasingMethod", "Disabled"),
+                e(
+                    FileKind::GameUser,
+                    GUS,
+                    "FortAntiAliasingMethod",
+                    "Disabled",
+                ),
                 e(FileKind::GameUser, SCG, "sg.ResolutionQuality", "80"),
                 e(FileKind::GameUser, RHI, "PreferredRHI", "dx12"),
                 e(FileKind::GameUser, RHI, "PreferredFeatureLevel", "es31"),
@@ -125,7 +168,12 @@ fn profile_edits(id: &str) -> Option<Vec<Edit>> {
         "performance_dx12" => {
             let mut v = common_low();
             v.extend([
-                e(FileKind::GameUser, GUS, "FortAntiAliasingMethod", "Disabled"),
+                e(
+                    FileKind::GameUser,
+                    GUS,
+                    "FortAntiAliasingMethod",
+                    "Disabled",
+                ),
                 e(FileKind::GameUser, SCG, "sg.ResolutionQuality", "100"),
                 e(FileKind::GameUser, SCG, "sg.ViewDistanceQuality", "2"),
                 e(FileKind::GameUser, RHI, "PreferredRHI", "dx12"),
@@ -141,10 +189,25 @@ fn profile_edits(id: &str) -> Option<Vec<Edit>> {
             e(FileKind::GameUser, GUS, "bShowGrass", "True"),
             e(FileKind::GameUser, GUS, "bUseNanite", "True"),
             e(FileKind::GameUser, GUS, "bRayTracing", "False"),
-            e(FileKind::GameUser, GUS, "DesiredGlobalIlluminationQuality", "3"),
+            e(
+                FileKind::GameUser,
+                GUS,
+                "DesiredGlobalIlluminationQuality",
+                "3",
+            ),
             e(FileKind::GameUser, GUS, "DesiredReflectionQuality", "3"),
-            e(FileKind::GameUser, GUS, "AutoDownloadHighResTexturesBehavior", "None"),
-            e(FileKind::GameUser, GUS, "CosmeticStreamingEnabled", "CodeSet_Enabled"),
+            e(
+                FileKind::GameUser,
+                GUS,
+                "AutoDownloadHighResTexturesBehavior",
+                "None",
+            ),
+            e(
+                FileKind::GameUser,
+                GUS,
+                "CosmeticStreamingEnabled",
+                "CodeSet_Enabled",
+            ),
             e(FileKind::GameUser, SCG, "sg.ResolutionQuality", "100"),
             e(FileKind::GameUser, SCG, "sg.ViewDistanceQuality", "3"),
             e(FileKind::GameUser, SCG, "sg.AntiAliasingQuality", "3"),
@@ -186,25 +249,40 @@ pub fn profiles() -> Vec<ProfileInfo> {
 
 fn config_dirs() -> Vec<PathBuf> {
     let mut out = Vec::new();
-    let local = match std::env::var_os("LOCALAPPDATA") { Some(v) => PathBuf::from(v), None => return out };
+    let local = match std::env::var_os("LOCALAPPDATA") {
+        Some(v) => PathBuf::from(v),
+        None => return out,
+    };
     let epic = local.join(r"FortniteGame\Saved\Config\WindowsClient");
-    if epic.is_dir() { out.push(epic); }
+    if epic.is_dir() {
+        out.push(epic);
+    }
     // Microsoft Store / Xbox PC: ищем внутри Packages\EpicGames.Fortnite_*
     if let Ok(rd) = fs::read_dir(local.join("Packages")) {
         for ent in rd.flatten() {
             let name = ent.file_name().to_string_lossy().to_string();
             if name.to_lowercase().contains("fortnite") {
-                let p = ent.path().join(r"LocalCache\FortniteGame\Saved\Config\WindowsClient");
-                if p.is_dir() { out.push(p); }
+                let p = ent
+                    .path()
+                    .join(r"LocalCache\FortniteGame\Saved\Config\WindowsClient");
+                if p.is_dir() {
+                    out.push(p);
+                }
             }
         }
     }
     out
 }
 
-fn config_dir() -> Option<PathBuf> { config_dirs().into_iter().next() }
-fn gu_path(dir: &Path) -> PathBuf { dir.join("GameUserSettings.ini") }
-fn en_path(dir: &Path) -> PathBuf { dir.join("Engine.ini") }
+fn config_dir() -> Option<PathBuf> {
+    config_dirs().into_iter().next()
+}
+fn gu_path(dir: &Path) -> PathBuf {
+    dir.join("GameUserSettings.ini")
+}
+fn en_path(dir: &Path) -> PathBuf {
+    dir.join("Engine.ini")
+}
 
 fn ini_get(path: &Path, section: &str, key: &str) -> Option<String> {
     let text = fs::read_to_string(path).ok()?;
@@ -212,10 +290,14 @@ fn ini_get(path: &Path, section: &str, key: &str) -> Option<String> {
     for line in text.lines() {
         let t = line.trim();
         if t.starts_with('[') {
-            inside = t.trim_matches(['[', ']']).eq_ignore_ascii_case(section.trim_matches(['[', ']']));
+            inside = t
+                .trim_matches(['[', ']'])
+                .eq_ignore_ascii_case(section.trim_matches(['[', ']']));
         } else if inside {
             if let Some((k, val)) = t.split_once('=') {
-                if k.trim().eq_ignore_ascii_case(key) { return Some(val.trim().to_string()); }
+                if k.trim().eq_ignore_ascii_case(key) {
+                    return Some(val.trim().to_string());
+                }
             }
         }
     }
@@ -230,7 +312,9 @@ fn ini_set(path: &Path, section: &str, key: &str, value: &str) -> Result<(), Str
     for line in &mut lines {
         let t = line.trim();
         if t.starts_with('[') {
-            in_section = t.trim_matches(['[', ']']).eq_ignore_ascii_case(section.trim_matches(['[', ']']));
+            in_section = t
+                .trim_matches(['[', ']'])
+                .eq_ignore_ascii_case(section.trim_matches(['[', ']']));
             continue;
         }
         if in_section && !replaced {
@@ -249,20 +333,33 @@ fn ini_set(path: &Path, section: &str, key: &str, value: &str) -> Result<(), Str
         for (i, line) in lines.iter().enumerate() {
             let t = line.trim();
             if t.starts_with('[') {
-                if current { section_end = Some(i); break; }
-                current = t.trim_matches(['[', ']']).eq_ignore_ascii_case(section.trim_matches(['[', ']']));
-                if current { section_found = true; }
+                if current {
+                    section_end = Some(i);
+                    break;
+                }
+                current = t
+                    .trim_matches(['[', ']'])
+                    .eq_ignore_ascii_case(section.trim_matches(['[', ']']));
+                if current {
+                    section_found = true;
+                }
             }
         }
-        if let Some(i) = section_end { lines.insert(i, format!("{key}={value}")); }
-        else if section_found { lines.push(format!("{key}={value}")); }
-        else {
-            if !lines.last().map(|s| s.is_empty()).unwrap_or(true) { lines.push(String::new()); }
+        if let Some(i) = section_end {
+            lines.insert(i, format!("{key}={value}"));
+        } else if section_found {
+            lines.push(format!("{key}={value}"));
+        } else {
+            if !lines.last().map(|s| s.is_empty()).unwrap_or(true) {
+                lines.push(String::new());
+            }
             lines.push(format!("[{section}]"));
             lines.push(format!("{key}={value}"));
         }
     }
-    while lines.last().map(|s| s.is_empty()).unwrap_or(false) { lines.pop(); }
+    while lines.last().map(|s| s.is_empty()).unwrap_or(false) {
+        lines.pop();
+    }
     fs::write(path, format!("{}\r\n", lines.join("\r\n")))
         .map_err(|e| format!("{}: {e}", path.display()))
 }
@@ -282,7 +379,13 @@ pub fn detect() -> FortniteInfo {
             let res = ini_get(gu, SCG, "sg.ResolutionQuality").unwrap_or_default();
             let bias = ini_get(en, SYS, "r.Streaming.MipBias").unwrap_or_default();
             match (feature.as_str(), tex.as_str()) {
-                ("es31", "0") => if res == "80" || bias == "3.0" { "potato_extreme" } else { "potato" },
+                ("es31", "0") => {
+                    if res == "80" || bias == "3.0" {
+                        "potato_extreme"
+                    } else {
+                        "potato"
+                    }
+                }
                 ("sm6", "0") => "performance_dx12",
                 ("sm6", "3") => "quality",
                 _ => "custom",
@@ -292,7 +395,9 @@ pub fn detect() -> FortniteInfo {
     };
     FortniteInfo {
         installed: dir.is_some(),
-        config_dir: dir.map(|p| p.to_string_lossy().to_string()).unwrap_or_default(),
+        config_dir: dir
+            .map(|p| p.to_string_lossy().to_string())
+            .unwrap_or_default(),
         gameuser_ini: gu.as_ref().map(|p| p.is_file()).unwrap_or(false),
         engine_ini: en.as_ref().map(|p| p.is_file()).unwrap_or(false),
         active_profile: active.to_string(),
@@ -300,7 +405,10 @@ pub fn detect() -> FortniteInfo {
 }
 
 pub fn settings() -> Vec<SettingRow> {
-    let dir = match config_dir() { Some(d) => d, None => return vec![] };
+    let dir = match config_dir() {
+        Some(d) => d,
+        None => return vec![],
+    };
     let gu = gu_path(&dir);
     let en = en_path(&dir);
     let mut rows = Vec::new();
@@ -324,7 +432,11 @@ pub fn settings() -> Vec<SettingRow> {
     ] {
         let path = if file == 0 { &gu } else { &en };
         if let Some(value) = ini_get(path, section, key) {
-            rows.push(SettingRow { group: group.to_string(), key: key.to_string(), value });
+            rows.push(SettingRow {
+                group: group.to_string(),
+                key: key.to_string(),
+                value,
+            });
         }
     }
     rows
@@ -334,7 +446,10 @@ fn backup_dir() -> Result<PathBuf, String> {
     let dir = config_dir().ok_or_else(|| "Fortnite не найден".to_string())?;
     let root = dir.join("RustTweakerBackups");
     fs::create_dir_all(&root).map_err(|e| e.to_string())?;
-    let stamp = SystemTime::now().duration_since(UNIX_EPOCH).map_err(|e| e.to_string())?.as_secs();
+    let stamp = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|e| e.to_string())?
+        .as_secs();
     let dest = root.join(format!("backup_{stamp}"));
     fs::create_dir_all(&dest).map_err(|e| e.to_string())?;
     for name in ["GameUserSettings.ini", "Engine.ini", "Scalability.ini"] {
@@ -348,22 +463,34 @@ fn backup_dir() -> Result<PathBuf, String> {
 
 pub fn apply_profile(id: &str) -> Result<String, String> {
     let edits = profile_edits(id).ok_or_else(|| format!("неизвестный профиль: {id}"))?;
-    let dir = config_dir().ok_or_else(|| "Fortnite не найден: нет папки Config\\WindowsClient".to_string())?;
+    let dir = config_dir()
+        .ok_or_else(|| "Fortnite не найден: нет папки Config\\WindowsClient".to_string())?;
     let backup = backup_dir()?;
     for edit in edits {
-        let path = match edit.file { FileKind::GameUser => gu_path(&dir), FileKind::Engine => en_path(&dir) };
+        let path = match edit.file {
+            FileKind::GameUser => gu_path(&dir),
+            FileKind::Engine => en_path(&dir),
+        };
         ini_set(&path, edit.section, edit.key, edit.value)?;
     }
-    Ok(format!("Профиль «{id}» применён. Копия: {}", backup.file_name().unwrap_or_default().to_string_lossy()))
+    Ok(format!(
+        "Профиль «{id}» применён. Копия: {}",
+        backup.file_name().unwrap_or_default().to_string_lossy()
+    ))
 }
 
 pub fn backups() -> Vec<BackupInfo> {
-    let dir = match config_dir() { Some(d) => d, None => return vec![] };
+    let dir = match config_dir() {
+        Some(d) => d,
+        None => return vec![],
+    };
     let root = dir.join("RustTweakerBackups");
     let mut out = Vec::new();
     if let Ok(rd) = fs::read_dir(root) {
         for ent in rd.flatten() {
-            if !ent.path().is_dir() { continue; }
+            if !ent.path().is_dir() {
+                continue;
+            }
             let count = fs::read_dir(ent.path()).map(|d| d.count()).unwrap_or(0);
             out.push(BackupInfo {
                 name: ent.file_name().to_string_lossy().to_string(),
@@ -378,15 +505,26 @@ pub fn backups() -> Vec<BackupInfo> {
 pub fn restore() -> Result<String, String> {
     let dir = config_dir().ok_or_else(|| "Fortnite не найден".to_string())?;
     let root = dir.join("RustTweakerBackups");
-    let mut dirs: Vec<PathBuf> = fs::read_dir(&root).map_err(|e| format!("нет копий: {e}"))?
-        .flatten().map(|e| e.path()).filter(|p| p.is_dir()).collect();
+    let mut dirs: Vec<PathBuf> = fs::read_dir(&root)
+        .map_err(|e| format!("нет копий: {e}"))?
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.is_dir())
+        .collect();
     dirs.sort();
-    let last = dirs.pop().ok_or_else(|| "нет резервных копий".to_string())?;
+    let last = dirs
+        .pop()
+        .ok_or_else(|| "нет резервных копий".to_string())?;
     for name in ["GameUserSettings.ini", "Engine.ini", "Scalability.ini"] {
         let src = last.join(name);
-        if src.is_file() { fs::copy(&src, dir.join(name)).map_err(|e| e.to_string())?; }
+        if src.is_file() {
+            fs::copy(&src, dir.join(name)).map_err(|e| e.to_string())?;
+        }
     }
-    Ok(format!("Восстановлено из {}", last.file_name().unwrap_or_default().to_string_lossy()))
+    Ok(format!(
+        "Восстановлено из {}",
+        last.file_name().unwrap_or_default().to_string_lossy()
+    ))
 }
 
 #[cfg(test)]
@@ -396,12 +534,25 @@ mod tests {
     #[test]
     fn ini_editor_preserves_and_inserts_keys() {
         let path = std::env::temp_dir().join(format!("rt_ini_test_{}.ini", std::process::id()));
-        fs::write(&path, "[ScalabilityGroups]\r\nsg.TextureQuality=3\r\nsg.ShadowQuality=2\r\n").unwrap();
+        fs::write(
+            &path,
+            "[ScalabilityGroups]\r\nsg.TextureQuality=3\r\nsg.ShadowQuality=2\r\n",
+        )
+        .unwrap();
         ini_set(&path, SCG, "sg.TextureQuality", "0").unwrap();
-        assert_eq!(ini_get(&path, SCG, "sg.TextureQuality").as_deref(), Some("0"));
-        assert_eq!(ini_get(&path, SCG, "sg.ShadowQuality").as_deref(), Some("2"));
+        assert_eq!(
+            ini_get(&path, SCG, "sg.TextureQuality").as_deref(),
+            Some("0")
+        );
+        assert_eq!(
+            ini_get(&path, SCG, "sg.ShadowQuality").as_deref(),
+            Some("2")
+        );
         ini_set(&path, SYS, "r.Streaming.PoolSize", "200").unwrap();
-        assert_eq!(ini_get(&path, SYS, "r.Streaming.PoolSize").as_deref(), Some("200"));
+        assert_eq!(
+            ini_get(&path, SYS, "r.Streaming.PoolSize").as_deref(),
+            Some("200")
+        );
         let _ = fs::remove_file(&path);
     }
 
@@ -412,9 +563,15 @@ mod tests {
         assert!(all.iter().any(|p| p.id == "potato"));
         for id in ["potato", "potato_extreme", "performance_dx12", "quality"] {
             let edits = profile_edits(id).unwrap();
-            assert!(edits.iter().any(|e| e.key == "sg.TextureQuality"), "нет текстур в профиле {id}");
+            assert!(
+                edits.iter().any(|e| e.key == "sg.TextureQuality"),
+                "нет текстур в профиле {id}"
+            );
         }
-        assert!(profile_edits("potato").unwrap().iter()
-            .any(|e| e.key == "AutoDownloadHighResTexturesBehavior" && e.value == "Disabled_Permanent"));
+        assert!(profile_edits("potato")
+            .unwrap()
+            .iter()
+            .any(|e| e.key == "AutoDownloadHighResTexturesBehavior"
+                && e.value == "Disabled_Permanent"));
     }
 }
