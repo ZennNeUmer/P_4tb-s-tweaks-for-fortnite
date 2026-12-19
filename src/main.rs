@@ -1,7 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod tweaks;
 mod fortnite;
+mod tweaks;
 
 #[tauri::command]
 fn list_tweaks() -> Vec<tweaks::TweakInfo> {
@@ -11,7 +11,14 @@ fn list_tweaks() -> Vec<tweaks::TweakInfo> {
 #[tauri::command]
 fn apply_tweak(id: String, enable: bool) -> Result<String, String> {
     tweaks::apply_tweak(&id, enable)?;
-    Ok(format!("Твик {id} {}", if enable { "применён" } else { "сброшен" }))
+    Ok(format!(
+        "Твик {id} {}",
+        if enable {
+            "применён"
+        } else {
+            "сброшен"
+        }
+    ))
 }
 
 #[tauri::command]

@@ -1,0 +1,40 @@
+name: windows rust ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: check and build
+    runs-on: windows-latest
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: install rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: cache rust
+        uses: Swatinem/rust-cache@v2
+
+      - name: check formatting
+        run: cargo fmt --all -- --check
+
+      - name: run clippy
+        run: cargo clippy --locked --bins -- -D warnings
+
+      - name: build release
+        run: cargo build --locked --release
